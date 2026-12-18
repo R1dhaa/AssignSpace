@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { initialAssignments, users } from "./seedData";
 import type { Assignment } from "./types";
+import AdminDashboard from "./AdminDashboard";
 
 const STORAGE_KEY = "assignspace.assignments.v1";
 
@@ -242,17 +243,33 @@ function App() {
           </section>
         </main>
       ) : (
-        <main className="mx-auto max-w-3xl px-5 py-16 sm:px-8">
-          <section className="rounded-2xl border border-[#e5eae2] bg-white p-8">
-            <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[#52805f]">
-              Professor workspace
-            </p>
-            <h1 className="mt-2 text-2xl font-bold">Admin view</h1>
-            <p className="mt-3 text-[#66736a]">
-              TBD
-            </p>
-          </section>
-        </main>
+        <AdminDashboard
+          assignments={assignments}
+          currentUser={currentUser}
+          students={users.filter((user) => user.role === "student")}
+          onSave={(savedAssignment) =>
+            setAssignments((currentAssignments) => {
+              const alreadyExists = currentAssignments.some(
+                (assignment) => assignment.id === savedAssignment.id,
+              );
+
+              return alreadyExists
+                ? currentAssignments.map((assignment) =>
+                    assignment.id === savedAssignment.id
+                      ? savedAssignment
+                      : assignment,
+                  )
+                : [...currentAssignments, savedAssignment];
+            })
+          }
+          onDelete={(assignmentId) =>
+            setAssignments((currentAssignments) =>
+              currentAssignments.filter(
+                (assignment) => assignment.id !== assignmentId,
+              ),
+            )
+          }
+        />
       )}
 
       {confirmationStep !== null && selectedAssignment && (
