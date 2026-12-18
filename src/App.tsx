@@ -1,122 +1,338 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useEffect, useState } from "react";
+import { initialAssignments, users } from "./seedData";
+import type { Assignment } from "./types";
 
-function App() {
-  const [count, setCount] = useState(0)
+const STORAGE_KEY = "assignspace.assignments.v1";
 
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+function loadAssignments(): Assignment[] {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    return saved ? (JSON.parse(saved) as Assignment[]) : initialAssignments;
+  } catch {
+    return initialAssignments;
+  }
 }
 
-export default App
+function formatDate(date: string) {
+  return new Date(`${date}T00:00:00`).toLocaleDateString(undefined, {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
+}
+
+function App() {
+  const [assignments, setAssignments] = useState<Assignment[]>(loadAssignments);
+  const [currentUserId, setCurrentUserId] = useState("student-1");
+  const [selectedAssignmentId, setSelectedAssignmentId] = useState<string | null>(
+    null,
+  );
+  const [confirmationStep, setConfirmationStep] = useState<1 | 2 | null>(null);
+
+  const currentUser =
+    users.find((user) => user.id === currentUserId) ??
+    users.find((user) => user.role === "student")!;
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(assignments));
+    } catch {
+      // The dashboard still works for this session if browser storage is unavailable.
+    }
+  }, [assignments]);
+
+  const myAssignments = assignments.filter((assignment) => {
+    if (assignment.assignedTo === "all") return true;
+    return assignment.assignedTo.includes(currentUser.id);
+  });
+
+  const submittedCount = myAssignments.filter(
+    (assignment) => assignment.submissions[currentUser.id] === "submitted",
+  ).length;
+
+  const selectedAssignment = assignments.find(
+    (assignment) => assignment.id === selectedAssignmentId,
+  );
+
+  function confirmSubmission() {
+    if (!selectedAssignmentId) return;
+
+    setAssignments((currentAssignments) =>
+      currentAssignments.map((assignment) =>
+        assignment.id === selectedAssignmentId
+          ? {
+              ...assignment,
+              submissions: {
+                ...assignment.submissions,
+                [currentUser.id]: "submitted",
+              },
+            }
+          : assignment,
+      ),
+    );
+
+    setConfirmationStep(null);
+    setSelectedAssignmentId(null);
+  }
+
+  return (
+    <div className="min-h-screen bg-[#f5f7f2] text-[#1c2921]">
+      <header className="border-b border-[#e5eae2] bg-white">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
+          <a href="#" className="flex items-center gap-3" aria-label="AssignSpace home">
+            <span className="grid size-10 place-items-center rounded-xl bg-[#e6f1e8] font-bold text-[#28633e]">
+              A
+            </span>
+            <span className="text-lg font-bold tracking-tight">AssignSpace</span>
+          </a>
+
+          <label className="flex items-center gap-3 text-sm">
+            <span className="hidden text-[#66736a] sm:inline">Demo account</span>
+            <select
+              value={currentUser.id}
+              onChange={(event) => setCurrentUserId(event.target.value)}
+              className="max-w-48 rounded-xl border border-[#dce4db] bg-white px-3 py-2 text-sm outline-none focus:border-[#52805f] focus:ring-2 focus:ring-[#52805f]/20"
+            >
+              <optgroup label="Students">
+                {users
+                  .filter((user) => user.role === "student")
+                  .map((user) => (
+                    <option key={user.id} value={user.id}>
+                      {user.name}
+                    </option>
+                  ))}
+              </optgroup>
+              <optgroup label="Professors">
+                {users
+                  .filter((user) => user.role === "admin")
+                  .map((user) => (
+                    <option key={user.id} value={user.id}>
+                      {user.name}
+                    </option>
+                  ))}
+              </optgroup>
+            </select>
+          </label>
+        </div>
+      </header>
+
+      {currentUser.role === "student" ? (
+        <main className="mx-auto max-w-7xl px-5 py-10 sm:px-8">
+          <section className="mb-8">
+            <p className="mb-2 text-sm font-semibold uppercase tracking-[0.14em] text-[#52805f]">
+              Student workspace
+            </p>
+            <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
+              Hi, {currentUser.name.split(" ")[0]}
+            </h1>
+            <p className="mt-2 text-[#66736a]">
+              Keep track of your assignments and what’s coming up.
+            </p>
+          </section>
+
+          <section className="mb-8 grid gap-4 sm:grid-cols-2">
+            <div className="rounded-2xl border border-[#e5eae2] bg-white p-5">
+              <p className="text-sm text-[#66736a]">Your assignments</p>
+              <p className="mt-2 text-3xl font-bold">{myAssignments.length}</p>
+            </div>
+            <div className="rounded-2xl border border-[#e5eae2] bg-white p-5">
+              <p className="text-sm text-[#66736a]">Submitted</p>
+              <p className="mt-2 text-3xl font-bold">
+                {submittedCount}
+                <span className="ml-1 text-lg font-medium text-[#8a968d]">
+                  of {myAssignments.length}
+                </span>
+              </p>
+              <div
+                className="mt-4 h-2 overflow-hidden rounded-full bg-[#e9eee8]"
+                role="progressbar"
+                aria-label="Assignment submission progress"
+                aria-valuemin={0}
+                aria-valuemax={myAssignments.length}
+                aria-valuenow={submittedCount}
+              >
+                <div
+                  className="h-full rounded-full bg-[#4a8b5a] transition-all"
+                  style={{
+                    width: myAssignments.length
+                      ? `${(submittedCount / myAssignments.length) * 100}%`
+                      : "0%",
+                  }}
+                />
+              </div>
+            </div>
+          </section>
+
+          <section>
+            <div className="mb-4 flex items-end justify-between gap-4">
+              <div>
+                <h2 className="text-xl font-bold">Your assignments</h2>
+                <p className="mt-1 text-sm text-[#66736a]">
+                  Open the Drive link for instructions and submission.
+                </p>
+              </div>
+            </div>
+
+            {myAssignments.length === 0 ? (
+              <div className="rounded-2xl border border-dashed border-[#cbd7ca] bg-white p-10 text-center">
+                <h3 className="font-semibold">No assignments yet</h3>
+                <p className="mt-2 text-sm text-[#66736a]">
+                  New assignments will appear here.
+                </p>
+              </div>
+            ) : (
+              <div className="grid gap-4 lg:grid-cols-2">
+                {myAssignments.map((assignment) => {
+                  const isSubmitted =
+                    assignment.submissions[currentUser.id] === "submitted";
+
+                  return (
+                    <article
+                      key={assignment.id}
+                      className="rounded-2xl border border-[#e5eae2] bg-white p-5 sm:p-6"
+                    >
+                      <div className="flex flex-wrap items-start justify-between gap-3">
+                        <h3 className="text-lg font-bold">{assignment.title}</h3>
+                        <span
+                          className={`rounded-full px-3 py-1 text-xs font-semibold ${
+                            isSubmitted
+                              ? "bg-[#e6f3e8] text-[#28633e]"
+                              : "bg-[#fff1d9] text-[#875a13]"
+                          }`}
+                        >
+                          {isSubmitted ? "Submitted" : "Not submitted"}
+                        </span>
+                      </div>
+
+                      <p className="mt-3 text-sm leading-6 text-[#66736a]">
+                        {assignment.description}
+                      </p>
+
+                      <p className="mt-4 text-sm">
+                        <span className="font-semibold">Due:</span>{" "}
+                        {formatDate(assignment.dueDate)}
+                      </p>
+
+                      <div className="mt-5 flex flex-wrap gap-3">
+                        <a
+                          href={assignment.driveUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="rounded-xl border border-[#dce4db] px-4 py-2.5 text-sm font-semibold text-[#315b3b] hover:bg-[#f5f7f2]"
+                        >
+                          Open Drive link
+                        </a>
+                        <button
+                          type="button"
+                          disabled={isSubmitted}
+                          onClick={() => {
+                            setSelectedAssignmentId(assignment.id);
+                            setConfirmationStep(1);
+                          }}
+                          className="rounded-xl bg-[#28633e] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#204f32] disabled:cursor-not-allowed disabled:bg-[#9cad9f]"
+                        >
+                          {isSubmitted ? "Already submitted" : "Mark as submitted"}
+                        </button>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            )}
+          </section>
+        </main>
+      ) : (
+        <main className="mx-auto max-w-3xl px-5 py-16 sm:px-8">
+          <section className="rounded-2xl border border-[#e5eae2] bg-white p-8">
+            <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[#52805f]">
+              Professor workspace
+            </p>
+            <h1 className="mt-2 text-2xl font-bold">Admin view</h1>
+            <p className="mt-3 text-[#66736a]">
+              TBD
+            </p>
+          </section>
+        </main>
+      )}
+
+      {confirmationStep !== null && selectedAssignment && (
+        <div
+          className="fixed inset-0 z-10 grid place-items-center bg-[#142119]/45 p-4"
+          role="presentation"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) {
+              setConfirmationStep(null);
+              setSelectedAssignmentId(null);
+            }
+          }}
+        >
+          <section
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="confirmation-title"
+            className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl"
+          >
+            {confirmationStep === 1 ? (
+              <>
+                <h2 id="confirmation-title" className="text-xl font-bold">
+                  Have you submitted it?
+                </h2>
+                <p className="mt-3 text-sm leading-6 text-[#66736a]">
+                  Make sure you’ve uploaded “{selectedAssignment.title}” using
+                  the Drive link before continuing.
+                </p>
+                <div className="mt-6 flex justify-end gap-3">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setConfirmationStep(null);
+                      setSelectedAssignmentId(null);
+                    }}
+                    className="rounded-xl border border-[#dce4db] px-4 py-2.5 text-sm font-semibold"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setConfirmationStep(2)}
+                    className="rounded-xl bg-[#28633e] px-4 py-2.5 text-sm font-semibold text-white"
+                  >
+                    Yes, I have submitted
+                  </button>
+                </div>
+              </>
+            ) : (
+              <>
+                <h2 id="confirmation-title" className="text-xl font-bold">
+                  Confirm submission
+                </h2>
+                <p className="mt-3 text-sm leading-6 text-[#66736a]">
+                  Confirm that you submitted “{selectedAssignment.title}”.
+                  Your status will change to Submitted.
+                </p>
+                <div className="mt-6 flex justify-end gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setConfirmationStep(1)}
+                    className="rounded-xl border border-[#dce4db] px-4 py-2.5 text-sm font-semibold"
+                  >
+                    Go back
+                  </button>
+                  <button
+                    type="button"
+                    onClick={confirmSubmission}
+                    className="rounded-xl bg-[#28633e] px-4 py-2.5 text-sm font-semibold text-white"
+                  >
+                    Confirm submission
+                  </button>
+                </div>
+              </>
+            )}
+          </section>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default App;
