@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
+import AdminDashboard from "./AdminDashboard";
 import { initialAssignments, users } from "./seedData";
 import type { Assignment } from "./types";
-import AdminDashboard from "./AdminDashboard";
 
 const STORAGE_KEY = "assignspace.assignments.v1";
 
@@ -22,6 +22,13 @@ function formatDate(date: string) {
   });
 }
 
+function isPastDue(date: string) {
+  const dueDate = new Date(`${date}T00:00:00`);
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  return dueDate < today;
+}
+
 function App() {
   const [assignments, setAssignments] = useState<Assignment[]>(loadAssignments);
   const [currentUserId, setCurrentUserId] = useState("student-1");
@@ -29,6 +36,10 @@ function App() {
     null,
   );
   const [confirmationStep, setConfirmationStep] = useState<1 | 2 | null>(null);
+  const [searchText, setSearchText] = useState("");
+  const [statusFilter, setStatusFilter] = useState<
+    "all" | "pending" | "submitted"
+  >("all");
 
   const currentUser =
     users.find((user) => user.id === currentUserId) ??
@@ -45,6 +56,17 @@ function App() {
   const myAssignments = assignments.filter((assignment) => {
     if (assignment.assignedTo === "all") return true;
     return assignment.assignedTo.includes(currentUser.id);
+  });
+
+  const visibleAssignments = myAssignments.filter((assignment) => {
+    const status = assignment.submissions[currentUser.id] ?? "pending";
+    const search = searchText.trim().toLowerCase();
+    const matchesSearch =
+      assignment.title.toLowerCase().includes(search) ||
+      assignment.description.toLowerCase().includes(search);
+    const matchesStatus = statusFilter === "all" || status === statusFilter;
+
+    return matchesSearch && matchesStatus;
   });
 
   const submittedCount = myAssignments.filter(
@@ -80,7 +102,11 @@ function App() {
     <div className="min-h-screen bg-[#f5f7f2] text-[#1c2921]">
       <header className="border-b border-[#e5eae2] bg-white">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
-          <a href="#" className="flex items-center gap-3" aria-label="AssignSpace home">
+          <a
+            href="#"
+            className="flex items-center gap-3"
+            aria-label="AssignSpace home"
+          >
             <span className="grid size-10 place-items-center rounded-xl bg-[#e6f1e8] font-bold text-[#28633e]">
               A
             </span>
@@ -136,6 +162,7 @@ function App() {
               <p className="text-sm text-[#66736a]">Your assignments</p>
               <p className="mt-2 text-3xl font-bold">{myAssignments.length}</p>
             </div>
+
             <div className="rounded-2xl border border-[#e5eae2] bg-white p-5">
               <p className="text-sm text-[#66736a]">Submitted</p>
               <p className="mt-2 text-3xl font-bold">
@@ -165,13 +192,41 @@ function App() {
           </section>
 
           <section>
-            <div className="mb-4 flex items-end justify-between gap-4">
-              <div>
-                <h2 className="text-xl font-bold">Your assignments</h2>
-                <p className="mt-1 text-sm text-[#66736a]">
-                  Open the Drive link for instructions and submission.
-                </p>
-              </div>
+            <div className="mb-4">
+              <h2 className="text-xl font-bold">Your assignments</h2>
+              <p className="mt-1 text-sm text-[#66736a]">
+                Open the Drive link for instructions and submission.
+              </p>
+            </div>
+
+            <div className="mb-4 grid gap-3 sm:grid-cols-[1fr_200px]">
+              <label className="text-sm font-medium">
+                <span className="sr-only">Search assignments</span>
+                <input
+                  type="search"
+                  value={searchText}
+                  onChange={(event) => setSearchText(event.target.value)}
+                  placeholder="Search assignments..."
+                  className="w-full rounded-xl border border-[#dce4db] bg-white px-4 py-3 outline-none focus:border-[#52805f] focus:ring-2 focus:ring-[#52805f]/20"
+                />
+              </label>
+
+              <label className="text-sm font-medium">
+                <span className="sr-only">Filter by submission status</span>
+                <select
+                  value={statusFilter}
+                  onChange={(event) =>
+                    setStatusFilter(
+                      event.target.value as "all" | "pending" | "submitted",
+                    )
+                  }
+                  className="w-full rounded-xl border border-[#dce4db] bg-white px-4 py-3 outline-none focus:border-[#52805f] focus:ring-2 focus:ring-[#52805f]/20"
+                >
+                  <option value="all">All statuses</option>
+                  <option value="pending">Not submitted</option>
+                  <option value="submitted">Submitted</option>
+                </select>
+              </label>
             </div>
 
             {myAssignments.length === 0 ? (
@@ -181,11 +236,20 @@ function App() {
                   New assignments will appear here.
                 </p>
               </div>
+            ) : visibleAssignments.length === 0 ? (
+              <div className="rounded-2xl border border-dashed border-[#cbd7ca] bg-white p-10 text-center">
+                <h3 className="font-semibold">No matching assignments</h3>
+                <p className="mt-2 text-sm text-[#66736a]">
+                  Try a different search or status filter.
+                </p>
+              </div>
             ) : (
               <div className="grid gap-4 lg:grid-cols-2">
-                {myAssignments.map((assignment) => {
+                {visibleAssignments.map((assignment) => {
                   const isSubmitted =
                     assignment.submissions[currentUser.id] === "submitted";
+                  const overdue =
+                    !isSubmitted && isPastDue(assignment.dueDate);
 
                   return (
                     <article
@@ -198,10 +262,16 @@ function App() {
                           className={`rounded-full px-3 py-1 text-xs font-semibold ${
                             isSubmitted
                               ? "bg-[#e6f3e8] text-[#28633e]"
-                              : "bg-[#fff1d9] text-[#875a13]"
+                              : overdue
+                                ? "bg-[#fde8e6] text-[#a13f35]"
+                                : "bg-[#fff1d9] text-[#875a13]"
                           }`}
                         >
-                          {isSubmitted ? "Submitted" : "Not submitted"}
+                          {isSubmitted
+                            ? "Submitted"
+                            : overdue
+                              ? "Overdue"
+                              : "Not submitted"}
                         </span>
                       </div>
 
@@ -209,8 +279,14 @@ function App() {
                         {assignment.description}
                       </p>
 
-                      <p className="mt-4 text-sm">
-                        <span className="font-semibold">Due:</span>{" "}
+                      <p
+                        className={`mt-4 text-sm ${
+                          overdue ? "font-semibold text-[#a13f35]" : ""
+                        }`}
+                      >
+                        <span className="font-semibold">
+                          {overdue ? "Overdue:" : "Due:"}
+                        </span>{" "}
                         {formatDate(assignment.dueDate)}
                       </p>
 
