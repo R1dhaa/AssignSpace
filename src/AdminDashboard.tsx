@@ -123,13 +123,13 @@ export default function AdminDashboard({
     <main className="mx-auto max-w-7xl px-5 py-10 sm:px-8">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <section>
-          <p className="mb-2 text-sm font-semibold uppercase tracking-[0.14em] text-[#52805f]">
+          <p className="mb-2 text-sm font-semibold uppercase tracking-[0.14em] text-[#5b43b5]">
             Professor workspace
           </p>
           <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
             Your assignments
           </h1>
-          <p className="mt-2 text-[#66736a]">
+          <p className="mt-2 text-[#625b75]">
             Create work for your students and follow class progress.
           </p>
         </section>
@@ -137,22 +137,22 @@ export default function AdminDashboard({
         <button
           type="button"
           onClick={openNewAssignment}
-          className="rounded-xl bg-[#28633e] px-5 py-3 text-sm font-semibold text-white hover:bg-[#204f32]"
+          className="rounded-xl bg-[#4f46e5] px-5 py-3 text-sm font-semibold text-white hover:bg-[#3730a3]"
         >
           + New assignment
         </button>
       </div>
 
       {myAssignments.length === 0 ? (
-        <section className="rounded-2xl border border-dashed border-[#cbd7ca] bg-white p-10 text-center">
+        <section className="rounded-2xl border border-dashed border-[#d4cbea] bg-white p-10 text-center">
           <h2 className="text-lg font-bold">No assignments yet</h2>
-          <p className="mt-2 text-sm text-[#66736a]">
+          <p className="mt-2 text-sm text-[#625b75]">
             Create your first assignment to see class progress here.
           </p>
           <button
             type="button"
             onClick={openNewAssignment}
-            className="mt-5 rounded-xl bg-[#28633e] px-4 py-2.5 text-sm font-semibold text-white"
+            className="mt-5 rounded-xl bg-[#4f46e5] px-4 py-2.5 text-sm font-semibold text-white"
           >
             Create assignment
           </button>
@@ -181,12 +181,12 @@ export default function AdminDashboard({
             return (
               <article
                 key={assignment.id}
-                className="rounded-2xl border border-[#e5eae2] bg-white p-5 sm:p-6"
+                className="rounded-2xl border border-[#ddd8f0] bg-white p-5 sm:p-6"
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <h2 className="text-lg font-bold">{assignment.title}</h2>
-                    <p className="mt-1 text-sm text-[#66736a]">
+                    <p className="mt-1 text-sm text-[#625b75]">
                       Due{" "}
                       {new Date(`${assignment.dueDate}T00:00:00`).toLocaleDateString()}
                     </p>
@@ -195,21 +195,21 @@ export default function AdminDashboard({
                     <button
                       type="button"
                       onClick={() => openEditAssignment(assignment)}
-                      className="rounded-lg border border-[#dce4db] px-3 py-2 text-sm font-semibold hover:bg-[#f5f7f2]"
+                      className="rounded-lg border border-[#ddd8f0] px-3 py-2 text-sm font-semibold hover:bg-[#f5f3ff]"
                     >
                       Edit
                     </button>
                     <button
                       type="button"
                       onClick={() => deleteAssignment(assignment)}
-                      className="rounded-lg border border-[#f0d4d1] px-3 py-2 text-sm font-semibold text-[#a13f35] hover:bg-[#fff5f3]"
+                      className="rounded-lg border border-[#f0d4d1] px-3 py-2 text-sm font-semibold text-[#b42318] hover:bg-[#fff5f3]"
                     >
                       Delete
                     </button>
                   </div>
                 </div>
 
-                <p className="mt-3 text-sm leading-6 text-[#66736a]">
+                <p className="mt-3 text-sm leading-6 text-[#625b75]">
                   {assignment.description}
                 </p>
 
@@ -217,12 +217,12 @@ export default function AdminDashboard({
                   href={assignment.driveUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-3 inline-block text-sm font-semibold text-[#315b3b] underline underline-offset-4"
+                  className="mt-3 inline-block text-sm font-semibold text-[#4338ca] underline underline-offset-4"
                 >
                   Open Drive link
                 </a>
 
-                <section className="mt-5 rounded-xl bg-[#f5f7f2] p-4">
+                <section className="mt-5 rounded-xl bg-[#f5f3ff] p-4">
                   <div className="flex justify-between gap-3 text-sm">
                     <span className="font-semibold">Class progress</span>
                     <span>
@@ -230,7 +230,7 @@ export default function AdminDashboard({
                     </span>
                   </div>
                   <div
-                    className="mt-3 h-2 overflow-hidden rounded-full bg-[#e1e8df]"
+                    className="mt-3 h-2 overflow-hidden rounded-full bg-[#e5e1f5]"
                     role="progressbar"
                     aria-label={`${assignment.title} class completion`}
                     aria-valuemin={0}
@@ -238,7 +238,7 @@ export default function AdminDashboard({
                     aria-valuenow={submittedCount}
                   >
                     <div
-                      className="h-full rounded-full bg-[#4a8b5a]"
+                      className="h-full rounded-full bg-[#6366f1]"
                       style={{ width: `${progress}%` }}
                     />
                   </div>
@@ -249,11 +249,11 @@ export default function AdminDashboard({
                     Student submissions
                   </h3>
                   {assignedStudents.length === 0 ? (
-                    <p className="text-sm text-[#66736a]">
+                    <p className="text-sm text-[#625b75]">
                       No students are assigned yet.
                     </p>
                   ) : (
-                    <ul className="divide-y divide-[#edf0eb]">
+                    <ul className="divide-y divide-[#ede9fe]">
                       {assignedStudents.map((student) => {
                         const isSubmitted =
                           assignment.submissions[student.id] === "submitted";
@@ -267,8 +267,8 @@ export default function AdminDashboard({
                             <span
                               className={`rounded-full px-3 py-1 text-xs font-semibold ${
                                 isSubmitted
-                                  ? "bg-[#e6f3e8] text-[#28633e]"
-                                  : "bg-[#fff1d9] text-[#875a13]"
+                                  ? "bg-[#dcfce7] text-[#166534]"
+                                  : "bg-[#fef3c7] text-[#92400e]"
                               }`}
                             >
                               {isSubmitted ? "Submitted" : "Not submitted"}
@@ -286,7 +286,7 @@ export default function AdminDashboard({
       )}
 
       {formOpen && (
-        <div className="fixed inset-0 z-10 grid place-items-center overflow-y-auto bg-[#142119]/45 p-4">
+        <div className="fixed inset-0 z-10 grid place-items-center overflow-y-auto bg-[#211b38]/45 p-4">
           <section
             role="dialog"
             aria-modal="true"
@@ -304,7 +304,7 @@ export default function AdminDashboard({
                   required
                   value={title}
                   onChange={(event) => setTitle(event.target.value)}
-                  className="mt-1.5 w-full rounded-xl border border-[#dce4db] px-3 py-2.5 font-normal outline-none focus:border-[#52805f] focus:ring-2 focus:ring-[#52805f]/20"
+                  className="mt-1.5 w-full rounded-xl border border-[#ddd8f0] px-3 py-2.5 font-normal outline-none focus:border-[#5b43b5] focus:ring-2 focus:ring-[#5b43b5]/20"
                 />
               </label>
 
@@ -315,7 +315,7 @@ export default function AdminDashboard({
                   rows={3}
                   value={description}
                   onChange={(event) => setDescription(event.target.value)}
-                  className="mt-1.5 w-full rounded-xl border border-[#dce4db] px-3 py-2.5 font-normal outline-none focus:border-[#52805f] focus:ring-2 focus:ring-[#52805f]/20"
+                  className="mt-1.5 w-full rounded-xl border border-[#ddd8f0] px-3 py-2.5 font-normal outline-none focus:border-[#5b43b5] focus:ring-2 focus:ring-[#5b43b5]/20"
                 />
               </label>
 
@@ -326,7 +326,7 @@ export default function AdminDashboard({
                   type="date"
                   value={dueDate}
                   onChange={(event) => setDueDate(event.target.value)}
-                  className="mt-1.5 w-full rounded-xl border border-[#dce4db] px-3 py-2.5 font-normal outline-none focus:border-[#52805f] focus:ring-2 focus:ring-[#52805f]/20"
+                  className="mt-1.5 w-full rounded-xl border border-[#ddd8f0] px-3 py-2.5 font-normal outline-none focus:border-[#5b43b5] focus:ring-2 focus:ring-[#5b43b5]/20"
                 />
               </label>
 
@@ -338,7 +338,7 @@ export default function AdminDashboard({
                   placeholder="https://drive.google.com/..."
                   value={driveUrl}
                   onChange={(event) => setDriveUrl(event.target.value)}
-                  className="mt-1.5 w-full rounded-xl border border-[#dce4db] px-3 py-2.5 font-normal outline-none focus:border-[#52805f] focus:ring-2 focus:ring-[#52805f]/20"
+                  className="mt-1.5 w-full rounded-xl border border-[#ddd8f0] px-3 py-2.5 font-normal outline-none focus:border-[#5b43b5] focus:ring-2 focus:ring-[#5b43b5]/20"
                 />
               </label>
 
@@ -366,7 +366,7 @@ export default function AdminDashboard({
                 </div>
 
                 {Array.isArray(assignedTo) && (
-                  <div className="mt-3 grid gap-2 rounded-xl bg-[#f5f7f2] p-3 sm:grid-cols-2">
+                  <div className="mt-3 grid gap-2 rounded-xl bg-[#f5f3ff] p-3 sm:grid-cols-2">
                     {students.map((student) => (
                       <label
                         key={student.id}
@@ -385,7 +385,7 @@ export default function AdminDashboard({
               </fieldset>
 
               {error && (
-                <p role="alert" className="text-sm font-medium text-[#a13f35]">
+                <p role="alert" className="text-sm font-medium text-[#b42318]">
                   {error}
                 </p>
               )}
@@ -397,13 +397,13 @@ export default function AdminDashboard({
                     setFormOpen(false);
                     resetForm();
                   }}
-                  className="rounded-xl border border-[#dce4db] px-4 py-2.5 text-sm font-semibold"
+                  className="rounded-xl border border-[#ddd8f0] px-4 py-2.5 text-sm font-semibold"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="rounded-xl bg-[#28633e] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#204f32]"
+                  className="rounded-xl bg-[#4f46e5] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#3730a3]"
                 >
                   {editingId ? "Save changes" : "Create assignment"}
                 </button>

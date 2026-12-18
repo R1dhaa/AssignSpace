@@ -179,20 +179,20 @@ function App() {
     currentUser?.role === "student" ? (
       <main className="mx-auto max-w-7xl px-5 py-10 sm:px-8">
         <section className="mb-8">
-          <p className="mb-2 text-sm font-semibold uppercase tracking-[0.14em] text-[#52805f]">
+          <p className="mb-2 text-sm font-semibold uppercase tracking-[0.14em] text-[#5b43b5]">
             Student workspace
           </p>
           <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
             Hi, {currentUser.name.split(" ")[0]}
           </h1>
-          <p className="mt-2 text-[#66736a]">
+          <p className="mt-2 text-[#625b75]">
             Keep track of your assignments and what’s coming up.
           </p>
         </section>
 
         <section className="mb-8 grid gap-4 sm:grid-cols-2">
-          <div className="rounded-2xl border border-[#e5eae2] bg-white p-5">
-            <p className="text-sm text-[#66736a]">
+          <div className="rounded-2xl border border-[#ddd8f0] bg-white p-5">
+            <p className="text-sm text-[#625b75]">
               Your assignments
             </p>
             <p className="mt-2 text-3xl font-bold">
@@ -200,14 +200,14 @@ function App() {
             </p>
           </div>
 
-          <div className="rounded-2xl border border-[#e5eae2] bg-white p-5">
-            <p className="text-sm text-[#66736a]">Submitted</p>
+          <div className="rounded-2xl border border-[#ddd8f0] bg-white p-5">
+            <p className="text-sm text-[#625b75]">Submitted</p>
             <p className="mt-2 text-3xl font-bold">
               {submittedCount} of {myAssignments.length}
             </p>
 
             <div
-              className="mt-4 h-2 overflow-hidden rounded-full bg-[#e9eee8]"
+              className="mt-4 h-2 overflow-hidden rounded-full bg-[#e5e1f5]"
               role="progressbar"
               aria-label="Submission progress"
               aria-valuemin={0}
@@ -221,7 +221,7 @@ function App() {
               }
             >
               <div
-                className="h-full rounded-full bg-[#4a8b5a]"
+                className="h-full rounded-full bg-[#6366f1]"
                 style={{
                   width: myAssignments.length
                     ? `${(submittedCount / myAssignments.length) * 100}%`
@@ -234,7 +234,7 @@ function App() {
 
         <section>
           <h2 className="text-xl font-bold">Your assignments</h2>
-          <p className="mt-1 text-sm text-[#66736a]">
+          <p className="mt-1 text-sm text-[#625b75]">
             Open the Drive link for instructions and submission.
           </p>
 
@@ -246,7 +246,7 @@ function App() {
                 value={searchText}
                 onChange={(event) => setSearchText(event.target.value)}
                 placeholder="Search assignments..."
-                className="w-full rounded-xl border border-[#dce4db] bg-white px-4 py-3"
+                className="w-full rounded-xl border border-[#ddd8f0] bg-white px-4 py-3"
               />
             </label>
 
@@ -262,7 +262,7 @@ function App() {
                       | "submitted",
                   )
                 }
-                className="w-full rounded-xl border border-[#dce4db] bg-white px-4 py-3"
+                className="w-full rounded-xl border border-[#ddd8f0] bg-white px-4 py-3"
               >
                 <option value="all">All statuses</option>
                 <option value="pending">Not submitted</option>
@@ -272,13 +272,13 @@ function App() {
           </div>
 
           {visibleAssignments.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-[#cbd7ca] bg-white p-10 text-center">
+            <div className="rounded-2xl border border-dashed border-[#d4cbea] bg-white p-10 text-center">
               <h3 className="font-semibold">
                 {myAssignments.length === 0
                   ? "No assignments yet"
                   : "No matching assignments"}
               </h3>
-              <p className="mt-2 text-sm text-[#66736a]">
+              <p className="mt-2 text-sm text-[#625b75]">
                 {myAssignments.length === 0
                   ? "New assignments will appear here."
                   : "Try another search or filter."}
@@ -297,7 +297,7 @@ function App() {
                 return (
                   <article
                     key={assignment.id}
-                    className="rounded-2xl border border-[#e5eae2] bg-white p-5 sm:p-6"
+                    className="rounded-2xl border border-[#ddd8f0] bg-white p-5 sm:p-6"
                   >
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <h3 className="text-lg font-bold">
@@ -307,10 +307,10 @@ function App() {
                       <span
                         className={`rounded-full px-3 py-1 text-xs font-semibold ${
                           isSubmitted
-                            ? "bg-[#e6f3e8] text-[#28633e]"
+                            ? "bg-[#dcfce7] text-[#166534]"
                             : overdue
-                              ? "bg-[#fde8e6] text-[#a13f35]"
-                              : "bg-[#fff1d9] text-[#875a13]"
+                              ? "bg-[#fee4e2] text-[#b42318]"
+                              : "bg-[#fef3c7] text-[#92400e]"
                         }`}
                       >
                         {isSubmitted
@@ -321,7 +321,7 @@ function App() {
                       </span>
                     </div>
 
-                    <p className="mt-3 text-sm leading-6 text-[#66736a]">
+                    <p className="mt-3 text-sm leading-6 text-[#625b75]">
                       {assignment.description}
                     </p>
 
@@ -337,7 +337,7 @@ function App() {
                         href={assignment.driveUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="rounded-xl border border-[#dce4db] px-4 py-2.5 text-sm font-semibold text-[#315b3b]"
+                        className="rounded-xl border border-[#ddd8f0] px-4 py-2.5 text-sm font-semibold text-[#4338ca]"
                       >
                         Open Drive link
                       </a>
@@ -349,7 +349,7 @@ function App() {
                           setSelectedAssignmentId(assignment.id);
                           setConfirmationStep(1);
                         }}
-                        className="rounded-xl bg-[#28633e] px-4 py-2.5 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:bg-[#9cad9f]"
+                        className="rounded-xl bg-[#4f46e5] px-4 py-2.5 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:bg-[#a5a0bb]"
                       >
                         {isSubmitted
                           ? "Already submitted"
@@ -397,8 +397,8 @@ function App() {
     ) : null;
 
   return (
-    <div className="min-h-screen bg-[#f5f7f2] text-[#1c2921]">
-      <header className="border-b border-[#e5eae2] bg-white">
+    <div className="min-h-screen bg-[#f5f3ff] text-[#211b38]">
+      <header className="border-b border-[#ddd8f0] bg-white">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
           <button
             type="button"
@@ -406,7 +406,7 @@ function App() {
             className="flex items-center gap-3"
             aria-label="Go to AssignSpace home"
           >
-            <span className="grid size-10 place-items-center rounded-xl bg-[#e6f1e8] font-bold text-[#28633e]">
+            <span className="grid size-10 place-items-center rounded-xl bg-[#ede9fe] font-bold text-[#4f46e5]">
               A
             </span>
             <span className="text-lg font-bold">
@@ -418,7 +418,7 @@ function App() {
             <button
               type="button"
               onClick={logout}
-              className="rounded-xl border border-[#dce4db] px-4 py-2 text-sm font-semibold"
+              className="rounded-xl border border-[#ddd8f0] px-4 py-2 text-sm font-semibold"
             >
               Log out
             </button>
@@ -451,13 +451,13 @@ function App() {
           element={
             <main className="mx-auto max-w-xl px-5 py-20 text-center">
               <h1 className="text-3xl font-bold">Page not found</h1>
-              <p className="mt-3 text-[#66736a]">
+              <p className="mt-3 text-[#625b75]">
                 This page does not exist.
               </p>
               <button
                 type="button"
                 onClick={logout}
-                className="mt-6 rounded-xl bg-[#28633e] px-5 py-3 font-semibold text-white"
+                className="mt-6 rounded-xl bg-[#4f46e5] px-5 py-3 font-semibold text-white"
               >
                 Back to home
               </button>
@@ -467,7 +467,7 @@ function App() {
       </Routes>
 
       {confirmationStep !== null && selectedAssignment && (
-        <div className="fixed inset-0 z-10 grid place-items-center bg-[#142119]/45 p-4">
+        <div className="fixed inset-0 z-10 grid place-items-center bg-[#211b38]/45 p-4">
           <section
             role="dialog"
             aria-modal="true"
@@ -480,7 +480,7 @@ function App() {
                 : "Confirm submission"}
             </h2>
 
-            <p className="mt-3 text-sm leading-6 text-[#66736a]">
+            <p className="mt-3 text-sm leading-6 text-[#625b75]">
               {confirmationStep === 1
                 ? `Make sure you uploaded "${selectedAssignment.title}" using the Drive link.`
                 : `Confirm that you submitted "${selectedAssignment.title}". Your status will change to Submitted.`}
@@ -494,7 +494,7 @@ function App() {
                     ? closeConfirmation
                     : () => setConfirmationStep(1)
                 }
-                className="rounded-xl border border-[#dce4db] px-4 py-2.5 text-sm font-semibold"
+                className="rounded-xl border border-[#ddd8f0] px-4 py-2.5 text-sm font-semibold"
               >
                 {confirmationStep === 1 ? "Cancel" : "Go back"}
               </button>
@@ -506,7 +506,7 @@ function App() {
                     ? () => setConfirmationStep(2)
                     : confirmSubmission
                 }
-                className="rounded-xl bg-[#28633e] px-4 py-2.5 text-sm font-semibold text-white"
+                className="rounded-xl bg-[#4f46e5] px-4 py-2.5 text-sm font-semibold text-white"
               >
                 {confirmationStep === 1
                   ? "Yes, I have submitted"
