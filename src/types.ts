@@ -19,3 +19,4 @@ export type Assignment = {
   assignedTo: "all" | string[];
   submissions: Record<string, SubmissionStatus>;
 };
+

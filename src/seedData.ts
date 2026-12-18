@@ -97,3 +97,13 @@ export const initialAssignments: Assignment[] = [
     },
   },
 ];
+
+export const demoCredentials: Record<string, string> = {
+  "amelia@example.com": "amelia123",
+  "james@example.com": "james123",
+  "maya@example.com": "maya123",
+  "noah@example.com": "noah123",
+  "ava@example.com": "ava123",
+  "ethan@example.com": "ethan123",
+  "sofia@example.com": "sofia123",
+};
