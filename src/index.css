@@ -207,3 +207,23 @@ button, input, select, textarea { font: inherit; }
     animation: none;
   }
 }
+.school-home-intro {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(255, 255, 255, 0.85) 38%,
+    rgba(255, 255, 255, 0.4) 65%,
+    transparent 80%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .school-home::before,
+  .school-home::after {
+    animation: none;
+  }
+
+  .school-home .group {
+    transition: none;
+  }
+}
