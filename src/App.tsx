@@ -10,6 +10,8 @@ import AdminDashboard from "./AdminDashboard";
 import LoginPage from "./LoginPage";
 import { initialAssignments, users } from "./seedData";
 import type { Assignment } from "./types";
+import ThemeToggle from "./ThemeToggle";
+import LoggingInPage from "./LoggingInPage";
 
 const STORAGE_KEY = "assignspace.assignments.v1";
 const SESSION_KEY = "assignspace.userId";
@@ -79,24 +81,22 @@ function App() {
   }, [assignments]);
 
   function handleLogin(userId: string) {
-    const user = users.find((account) => account.id === userId);
-    if (!user) return;
+  const user = users.find((account) => account.id === userId);
+  if (!user) return;
 
-    setCurrentUserId(user.id);
+  setCurrentUserId(user.id);
 
-    try {
-      localStorage.setItem(SESSION_KEY, user.id);
-    } catch {
-      // The session still works until the page is refreshed.
-    }
-
-    setSearchText("");
-    setStatusFilter("all");
-
-    navigate(user.role === "admin" ? "/professor" : "/student", {
-      replace: true,
-    });
+  try {
+    localStorage.setItem(SESSION_KEY, user.id);
+  } catch {
+    // The session still works until the page is refreshed.
   }
+
+  setSearchText("");
+  setStatusFilter("all");
+
+  navigate("/logging-in", { replace: true });
+}
 
   function logout() {
     setCurrentUserId(null);
@@ -415,13 +415,17 @@ function App() {
         </span>
       </button>
 
-      <button
-        type="button"
-        onClick={logout}
-        className="rounded-xl border border-[#ddd8f0] px-4 py-2 text-sm font-semibold hover:bg-[#f5f3ff]"
-      >
-        Log out
-      </button>
+      <div className="flex items-center gap-3">
+  <ThemeToggle />
+
+  <button
+    type="button"
+    onClick={logout}
+    className="rounded-xl border border-[#ddd8f0] px-4 py-2 text-sm font-semibold"
+  >
+    Log out
+  </button>
+</div>
     </div>
   </header>
 )}
@@ -462,6 +466,22 @@ function App() {
                 Back to home
               </button>
             </main>
+          }
+        />
+        <Route
+          path="/logging-in"
+          element={
+            currentUser ? (
+              <LoggingInPage
+                destination={
+                  currentUser.role === "admin"
+                    ? "/professor"
+                    : "/student"
+                }
+              />
+            ) : (
+              <Navigate to="/" replace />
+            )
           }
         />
       </Routes>

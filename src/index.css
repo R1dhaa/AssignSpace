@@ -317,3 +317,124 @@ button, input, select, textarea { font: inherit; }
     animation: none;
   }
 }
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  background: #151222;
+  color: #f1edff;
+}
+
+html[data-theme="dark"] body {
+  background: #151222;
+}
+
+/* Home page */
+html[data-theme="dark"] .school-home {
+  background-color: #19152b;
+}
+
+html[data-theme="dark"] .school-home-intro {
+  background: radial-gradient(
+    ellipse at center,
+    #211a35 0%,
+    rgba(33, 26, 53, 0.95) 40%,
+    rgba(33, 26, 53, 0.6) 65%,
+    transparent 85%
+  );
+}
+
+html[data-theme="dark"] .school-home::before {
+  filter: invert(1);
+  opacity: 0.16;
+}
+
+/* Cards, dialogs and dashboard surfaces */
+html[data-theme="dark"] :is(
+  [class~="bg-white"],
+  [class~="bg-white/95"],
+  [class~="bg-white/90"],
+  [class~="bg-[#faf9ff]"],
+  .login-dialog
+) {
+  background-color: #241e38;
+  color: #f1edff;
+}
+
+html[data-theme="dark"] :is(
+  [class~="bg-[#f5f3ff]"],
+  [class~="bg-[#f5f7f2]"],
+  [class~="bg-[#ede9fe]"]
+) {
+  background-color: #19152b;
+}
+
+/* Text */
+html[data-theme="dark"] :is(
+  [class~="text-[#211b38]"],
+  [class~="text-[#1c2921]"]
+) {
+  color: #f1edff;
+}
+
+html[data-theme="dark"] :is(
+  [class~="text-[#625b75]"],
+  [class~="text-[#66736a]"]
+) {
+  color: #bcb3d2;
+}
+
+html[data-theme="dark"] :is(
+  [class~="text-[#4f46e5]"],
+  [class~="text-[#5b43b5]"],
+  [class~="text-[#4338ca]"]
+) {
+  color: #c4b5fd;
+}
+
+/* Borders */
+html[data-theme="dark"] :is(
+  [class~="border-[#ddd8f0]"],
+  [class~="border-[#dce4db]"],
+  [class~="border-[#e5eae2]"]
+) {
+  border-color: #44395e;
+}
+
+/* Login popup */
+html[data-theme="dark"] .login-dialog::backdrop {
+  background: rgba(10, 7, 20, 0.5);
+  backdrop-filter: blur(5px);
+}
+
+/* Theme button */
+html[data-theme="dark"] .theme-toggle {
+  background-color: #241e38;
+  color: #e0d7ff;
+  border-color: #44395e;
+}
+
+.login-loading-page {
+  background: radial-gradient(
+    ellipse at center,
+    #ffffff 0%,
+    #f5f3ff 55%,
+    #e0d7ff 100%
+  );
+}
+
+html[data-theme="dark"] .login-loading-page {
+  background: radial-gradient(
+    ellipse at center,
+    #302448 0%,
+    #19152b 65%,
+    #151222 100%
+  );
+}
+
+html[data-theme="dark"] .login-loading-title {
+  color: #f1edff;
+}
+
+html[data-theme="dark"] .login-loading-text {
+  color: #bcb3d2;
+}

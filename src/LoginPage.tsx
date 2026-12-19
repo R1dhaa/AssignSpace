@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { demoCredentials, users } from "./seedData";
 import type { Role } from "./types";
+import ThemeToggle from "./ThemeToggle";
 
 type LoginPageProps = {
   onLogin: (userId: string) => void;
@@ -111,6 +112,9 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
         );
       }}
     >
+      <div className="absolute right-4 top-4 z-10 sm:right-6 sm:top-6">
+        <ThemeToggle />
+      </div>
       <section className="school-home-content school-home-intro mx-auto my-auto w-full max-w-3xl px-5 py-12 text-center sm:px-12">
         {/* Brand */}
         <div className="flex items-center justify-center gap-3">
