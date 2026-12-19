@@ -120,7 +120,7 @@ export default function AdminDashboard({
   }
 
   return (
-    <main className="mx-auto max-w-7xl px-5 py-10 sm:px-8">
+    <main className="dashboard-enter mx-auto max-w-7xl px-5 py-10 sm:px-8">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <section>
           <p className="mb-2 text-sm font-semibold uppercase tracking-[0.14em] text-[#5b43b5]">
