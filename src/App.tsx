@@ -89,6 +89,21 @@ function App() {
     return () => window.clearTimeout(timer);
   }, [lastSubmittedId]);
 
+  useEffect(() => {
+  if (location.pathname !== "/") return;
+
+  setCurrentUserId(null);
+  setSelectedAssignmentId(null);
+  setConfirmationStep(null);
+  setLastSubmittedId(null);
+
+  try {
+    localStorage.removeItem(SESSION_KEY);
+  } catch {
+    // Storage may be unavailable.
+  }
+}, [location.pathname, location.key]);
+
   function handleLogin(userId: string) {
     const user = users.find(
       (account) => account.id === userId,
@@ -105,7 +120,7 @@ function App() {
       // The session still works until refresh.
     }
 
-    navigate("/logging-in", { replace: true });
+    navigate("/logging-in");
   }
 
   function logout() {
