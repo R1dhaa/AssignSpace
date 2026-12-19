@@ -133,3 +133,77 @@ button, input, select, textarea { font: inherit; }
     animation: none;
   }
 }
+
+.school-home {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: #f5f3ff;
+  --pointer-x: 50%;
+  --pointer-y: 50%;
+}
+
+.school-home::before,
+.school-home::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("/school-pattern.svg");
+  background-repeat: repeat;
+  background-size: 300px 260px;
+  animation: patternDrift 40s linear infinite;
+}
+
+.school-home::before {
+  z-index: 0;
+  opacity: 0.25;
+}
+
+.school-home::after {
+  z-index: 2;
+  opacity: 0;
+  filter: brightness(0) saturate(100%) invert(24%)
+    sepia(96%) saturate(3682%) hue-rotate(245deg)
+    brightness(92%) contrast(93%);
+
+  -webkit-mask-image: radial-gradient(
+    circle 220px at var(--pointer-x) var(--pointer-y),
+    black 0%,
+    transparent 100%
+  );
+
+  mask-image: radial-gradient(
+    circle 220px at var(--pointer-x) var(--pointer-y),
+    black 0%,
+    transparent 100%
+  );
+
+  transition: opacity 0.25s ease;
+}
+
+.school-home:hover::after {
+  opacity: 1;
+}
+
+.school-home-content {
+  position: relative;
+  z-index: 3;
+}
+
+@keyframes patternDrift {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: 300px 260px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .school-home::before,
+  .school-home::after {
+    animation: none;
+  }
+}

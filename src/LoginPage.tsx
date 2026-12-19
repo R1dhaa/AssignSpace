@@ -15,8 +15,6 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
   function submitLogin(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    if (!role) return;
-
     const account = users.find(
       (user) =>
         user.role === role &&
@@ -24,51 +22,66 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
     );
 
     if (!account || demoCredentials[account.email] !== password) {
-      setError("Email or password is incorrect.");
+      setError("Incorrect email or password.");
       return;
     }
 
-    setError("");
     onLogin(account.id);
   }
 
-  const roleName = role === "admin" ? "Professor" : "Student";
-  const roleUsers = role ? users.filter((user) => user.role === role) : [];
-
   return (
     <main
-  className={`mx-auto grid min-h-[calc(100vh-73px)] place-items-center px-5 py-14 sm:px-8 ${
-    !role ? "assign-home-pattern" : "bg-[#f5f3ff]"
-  }`}
->
-      <section className="w-full max-w-3xl">
-        <p className="text-center text-sm font-semibold uppercase tracking-[0.14em] text-[#5b43b5]">
-          Welcome to AssignSpace
-        </p>
+      className={`grid min-h-[calc(100vh-73px)] place-items-center px-5 py-14 ${
+        role === null ? "school-home" : "bg-[#f5f3ff]"
+      }`}
+      onPointerMove={(event) => {
+        const bounds = event.currentTarget.getBoundingClientRect();
 
-        {!role ? (
+        event.currentTarget.style.setProperty(
+          "--pointer-x",
+          `${event.clientX - bounds.left}px`,
+        );
+
+        event.currentTarget.style.setProperty(
+          "--pointer-y",
+          `${event.clientY - bounds.top}px`,
+        );
+      }}
+    >
+      <section className="school-home-content w-full max-w-3xl">
+        {role === null ? (
           <>
-            <h1 className="mt-3 text-center text-3xl font-bold tracking-tight sm:text-5xl">
+            <p className="text-center text-sm font-semibold uppercase tracking-widest text-[#5b43b5]">
+              Welcome to AssignSpace
+            </p>
+
+            <h1 className="mt-3 text-center text-4xl font-bold text-[#211b38] sm:text-5xl">
               Choose your role
             </h1>
-            <p className="mx-auto mt-4 max-w-xl text-center leading-7 text-[#625b75]">
-              Select how you want to use AssignSpace.
+
+            <p className="mt-4 text-center text-[#625b75]">
+              Select your role to continue to your dashboard.
             </p>
 
             <div className="mt-10 grid gap-5 sm:grid-cols-2">
               <button
                 type="button"
                 onClick={() => setRole("student")}
-                className="rounded-3xl border border-[#e0e8de] bg-white p-7 text-left shadow-sm transition hover:-translate-y-1 hover:border-[#8caf91] hover:shadow-lg sm:p-9"
+                className="rounded-3xl border border-[#ddd8f0] bg-white/95 p-7 text-left shadow-lg transition hover:-translate-y-1 hover:shadow-xl"
               >
-                <span className="grid size-12 place-items-center rounded-2xl bg-[#ede9fe] text-lg font-bold text-[#4f46e5]">
+                <span className="grid size-12 place-items-center rounded-xl bg-[#ede9fe] text-xl font-bold text-[#4f46e5]">
                   S
                 </span>
-                <h2 className="mt-6 text-2xl font-bold">Student</h2>
-                <p className="mt-2 leading-6 text-[#625b75]">
-                  View assignments, due dates, and submission progress.
+
+                <h2 className="mt-5 text-2xl font-bold">
+                  Student
+                </h2>
+
+                <p className="mt-2 text-[#625b75]">
+                  View assignments and track submissions.
                 </p>
-                <span className="mt-6 inline-block font-semibold text-[#4f46e5]">
+
+                <span className="mt-5 inline-block font-semibold text-[#4f46e5]">
                   Student login →
                 </span>
               </button>
@@ -76,96 +89,97 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
               <button
                 type="button"
                 onClick={() => setRole("admin")}
-                className="rounded-3xl border border-[#e0e8de] bg-white p-7 text-left shadow-sm transition hover:-translate-y-1 hover:border-[#8caf91] hover:shadow-lg sm:p-9"
+                className="rounded-3xl border border-[#ddd8f0] bg-white/95 p-7 text-left shadow-lg transition hover:-translate-y-1 hover:shadow-xl"
               >
-                <span className="grid size-12 place-items-center rounded-2xl bg-[#ede9fe] text-lg font-bold text-[#4f46e5]">
+                <span className="grid size-12 place-items-center rounded-xl bg-[#ede9fe] text-xl font-bold text-[#4f46e5]">
                   P
                 </span>
-                <h2 className="mt-6 text-2xl font-bold">Professor</h2>
-                <p className="mt-2 leading-6 text-[#625b75]">
-                  Create assignments and track class progress.
+
+                <h2 className="mt-5 text-2xl font-bold">
+                  Professor
+                </h2>
+
+                <p className="mt-2 text-[#625b75]">
+                  Manage assignments and track class progress.
                 </p>
-                <span className="mt-6 inline-block font-semibold text-[#4f46e5]">
+
+                <span className="mt-5 inline-block font-semibold text-[#4f46e5]">
                   Professor login →
                 </span>
               </button>
             </div>
           </>
         ) : (
-          <div className="mx-auto mt-8 max-w-md rounded-3xl border border-[#e0e8de] bg-white p-6 shadow-sm sm:p-8">
+          <div className="mx-auto max-w-md rounded-3xl bg-white p-8 shadow-lg">
             <button
               type="button"
               onClick={() => {
                 setRole(null);
+                setEmail("");
+                setPassword("");
                 setError("");
               }}
-              className="text-sm font-semibold text-[#4338ca] hover:underline"
+              className="text-sm font-semibold text-[#4f46e5]"
             >
-              ← Back to role choice
+              ← Back
             </button>
 
             <h1 className="mt-5 text-2xl font-bold">
-              {roleName} login
+              {role === "admin" ? "Professor" : "Student"} login
             </h1>
-            <p className="mt-2 text-sm text-[#625b75]">
-              Enter one of the demo accounts below.
-            </p>
 
             <form onSubmit={submitLogin} className="mt-6 space-y-4">
               <label className="block text-sm font-semibold">
                 Email
                 <input
-                  required
                   type="email"
-                  autoComplete="username"
+                  required
                   value={email}
                   onChange={(event) => setEmail(event.target.value)}
-                  className="mt-1.5 w-full rounded-xl border border-[#ddd8f0] px-3 py-2.5 font-normal outline-none focus:border-[#5b43b5] focus:ring-2 focus:ring-[#5b43b5]/20"
+                  className="mt-2 w-full rounded-xl border border-[#ddd8f0] px-4 py-3"
                 />
               </label>
 
               <label className="block text-sm font-semibold">
                 Password
                 <input
-                  required
                   type="password"
-                  autoComplete="current-password"
+                  required
                   value={password}
                   onChange={(event) => setPassword(event.target.value)}
-                  className="mt-1.5 w-full rounded-xl border border-[#ddd8f0] px-3 py-2.5 font-normal outline-none focus:border-[#5b43b5] focus:ring-2 focus:ring-[#5b43b5]/20"
+                  className="mt-2 w-full rounded-xl border border-[#ddd8f0] px-4 py-3"
                 />
               </label>
 
               {error && (
-                <p role="alert" className="text-sm font-medium text-[#b42318]">
+                <p role="alert" className="text-sm text-[#b42318]">
                   {error}
                 </p>
               )}
 
               <button
                 type="submit"
-                className="w-full rounded-xl bg-[#4f46e5] px-4 py-3 text-sm font-semibold text-white hover:bg-[#3730a3]"
+                className="w-full rounded-xl bg-[#4f46e5] px-4 py-3 font-semibold text-white hover:bg-[#3730a3]"
               >
                 Log in
               </button>
             </form>
 
-            <section className="mt-6 rounded-2xl bg-[#f5f3ff] p-4">
-              <h2 className="text-sm font-bold">Demo login details</h2>
-              <ul className="mt-3 space-y-3">
-                {roleUsers.map((user) => (
-                  <li key={user.id} className="text-sm">
-                    <p className="font-medium">{user.name}</p>
-                    <p className="mt-1 text-[#625b75]">
-                      Email: {user.email}
-                    </p>
-                    <p className="text-[#625b75]">
-                      Password: {demoCredentials[user.email]}
-                    </p>
-                  </li>
+            <div className="mt-6 rounded-xl bg-[#f5f3ff] p-4">
+              <h2 className="text-sm font-bold">
+                Demo accounts
+              </h2>
+
+              {users
+                .filter((user) => user.role === role)
+                .map((user) => (
+                  <p key={user.id} className="mt-3 text-sm">
+                    {user.email}
+                    <br />
+                    Password: {demoCredentials[user.email]}
+                  </p>
                 ))}
-              </ul>
-            </section>
+            </div>
           </div>
         )}
       </section>

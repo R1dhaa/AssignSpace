@@ -398,33 +398,33 @@ function App() {
 
   return (
     <div className="min-h-screen bg-[#f5f3ff] text-[#211b38]">
-      <header className="border-b border-[#ddd8f0] bg-white">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
-          <button
-            type="button"
-            onClick={logout}
-            className="flex items-center gap-3"
-            aria-label="Go to AssignSpace home"
-          >
-            <span className="grid size-10 place-items-center rounded-xl bg-[#ede9fe] font-bold text-[#4f46e5]">
-              A
-            </span>
-            <span className="text-lg font-bold">
-              AssignSpace
-            </span>
-          </button>
+      {location.pathname !== "/" && (
+  <header className="border-b border-[#ddd8f0] bg-white">
+    <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
+      <button
+        type="button"
+        onClick={logout}
+        className="flex items-center gap-3"
+        aria-label="Go to AssignSpace home"
+      >
+        <span className="grid size-10 place-items-center rounded-xl bg-[#ede9fe] font-bold text-[#4f46e5]">
+          A
+        </span>
+        <span className="text-lg font-bold text-[#211b38]">
+          AssignSpace
+        </span>
+      </button>
 
-          {currentUser && location.pathname !== "/" && (
-            <button
-              type="button"
-              onClick={logout}
-              className="rounded-xl border border-[#ddd8f0] px-4 py-2 text-sm font-semibold"
-            >
-              Log out
-            </button>
-          )}
-        </div>
-      </header>
+      <button
+        type="button"
+        onClick={logout}
+        className="rounded-xl border border-[#ddd8f0] px-4 py-2 text-sm font-semibold hover:bg-[#f5f3ff]"
+      >
+        Log out
+      </button>
+    </div>
+  </header>
+)}
 
       <Routes>
         <Route
