@@ -269,9 +269,21 @@ function App() {
               className="flex items-center gap-3"
               aria-label="Go to AssignSpace home"
             >
-              <span className="grid size-10 place-items-center rounded-xl bg-[#ede9fe] font-bold text-[#4f46e5]">
-                A
-              </span>
+              <span className="grid size-10 place-items-center rounded-xl bg-[#4f46e5] text-white shadow-md shadow-[#4f46e5]/20">
+  <svg
+    viewBox="0 0 24 24"
+    className="size-6"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.7"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="m3 8 9-5 9 5-9 5-9-5Z" />
+    <path d="m3 12 9 5 9-5M3 16l9 5 9-5" />
+  </svg>
+</span>
 
               <span className="text-lg font-bold text-[#211b38]">
                 AssignSpace
