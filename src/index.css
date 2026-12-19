@@ -545,3 +545,14 @@ html[data-theme="dark"] .login-loading-text {
     transform: none;
   }
 }
+
+.login-dialog {
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.login-dialog::-webkit-scrollbar {
+  display: none;
+}
