@@ -58,8 +58,23 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
   }
 
   function closeLogin() {
-    dialogRef.current?.close();
+  const dialog = dialogRef.current;
+
+  if (!dialog || !dialog.open) return;
+  if (dialog.classList.contains("is-closing")) return;
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    dialog.close();
+    return;
   }
+
+  dialog.classList.add("is-closing");
+
+  window.setTimeout(() => {
+    dialog.close();
+    dialog.classList.remove("is-closing");
+  }, 200);
+}
 
   function submitLogin(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -166,99 +181,159 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
         © {new Date().getFullYear()} AssignSpace
       </footer>
 
-      {/* Login popup */}
       <dialog
-        ref={dialogRef}
-        aria-labelledby="login-title"
-        onClose={resetLogin}
-        onClick={(event) => {
-          if (event.target === event.currentTarget) {
-            closeLogin();
-          }
-        }}
-        className="m-auto max-h-[90vh] w-[min(92vw,28rem)] overflow-y-auto rounded-3xl border border-[#ddd8f0] bg-white p-0 text-[#211b38] shadow-2xl backdrop:bg-[#211b38]/40 backdrop:backdrop-blur-md"
+  ref={dialogRef}
+  aria-labelledby="login-title"
+  onClose={resetLogin}
+  onClick={(event) => {
+    if (event.target === event.currentTarget) {
+      closeLogin();
+    }
+  }}
+  className="login-dialog fixed inset-0 m-auto max-h-[90vh] w-[min(92vw,28rem)] overflow-y-auto rounded-[28px] border border-[#ddd8f0] bg-white p-0 text-[#211b38] shadow-2xl"
+>
+  <div className="p-6 sm:p-8">
+    {/* Close button */}
+    <div className="flex justify-end">
+      <button
+        type="button"
+        onClick={closeLogin}
+        aria-label="Close login"
+        className="grid size-9 place-items-center rounded-full bg-[#f5f3ff] text-[#625b75] transition hover:bg-[#ede9fe] hover:text-[#4f46e5]"
       >
-        <div className="p-6 sm:p-8">
-          <div className="flex items-center justify-between gap-4">
-            <h2 id="login-title" className="text-2xl font-bold">
-              {role === "admin" ? "Professor" : "Student"} login
-            </h2>
+        <svg
+          viewBox="0 0 24 24"
+          className="size-5"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          aria-hidden="true"
+        >
+          <path d="M6 6l12 12M18 6 6 18" />
+        </svg>
+      </button>
+    </div>
 
-            <button
-              type="button"
-              onClick={closeLogin}
-              aria-label="Close login"
-              className="grid size-9 place-items-center rounded-full bg-[#f5f3ff] text-xl text-[#625b75] hover:bg-[#ede9fe]"
+    {/* Login heading */}
+    <div className="text-center">
+      <div className="mx-auto grid size-16 place-items-center rounded-2xl bg-[#ede9fe] text-[#4f46e5]">
+        <svg
+          viewBox="0 0 24 24"
+          className="size-9"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          {role === "student" ? (
+            <>
+              <path d="m2 9 10-5 10 5-10 5L2 9Z" />
+              <path d="M6 11v6c4 3 8 3 12 0v-6M22 9v7" />
+            </>
+          ) : (
+            <>
+              <rect x="9" y="3" width="13" height="12" rx="2" />
+              <path d="M13 7h5M13 10h3M16 15v5M12 20h8" />
+              <circle cx="5" cy="9" r="2.5" />
+              <path d="M1 21v-3a4 4 0 0 1 8 0v3M9 16l3-3" />
+            </>
+          )}
+        </svg>
+      </div>
+
+      <h2
+        id="login-title"
+        className="mt-4 text-2xl font-bold tracking-tight"
+      >
+        {role === "admin" ? "Professor" : "Student"} login
+      </h2>
+
+      <p className="mt-2 text-sm leading-6 text-[#625b75]">
+        Sign in to your AssignSpace dashboard.
+      </p>
+    </div>
+
+    {/* Login form */}
+    <form onSubmit={submitLogin} className="mt-7 space-y-5">
+      <label className="block">
+        <span className="text-sm font-semibold">Email address</span>
+        <input
+          type="email"
+          required
+          autoComplete="username"
+          value={email}
+          onChange={(event) => {
+            setEmail(event.target.value);
+            setError("");
+          }}
+          placeholder="you@example.com"
+          className="mt-2 w-full rounded-xl border border-[#ddd8f0] bg-[#faf9ff] px-4 py-3 text-sm text-[#211b38] outline-none transition placeholder:text-[#88819c] focus:border-[#4f46e5] focus:ring-3 focus:ring-[#c4b5fd]/40"
+        />
+      </label>
+
+      <label className="block">
+        <span className="text-sm font-semibold">Password</span>
+        <input
+          type="password"
+          required
+          autoComplete="current-password"
+          value={password}
+          onChange={(event) => {
+            setPassword(event.target.value);
+            setError("");
+          }}
+          placeholder="Enter your password"
+          className="mt-2 w-full rounded-xl border border-[#ddd8f0] bg-[#faf9ff] px-4 py-3 text-sm text-[#211b38] outline-none transition placeholder:text-[#88819c] focus:border-[#4f46e5] focus:ring-3 focus:ring-[#c4b5fd]/40"
+        />
+      </label>
+
+      {error && (
+        <p
+          role="alert"
+          className="rounded-xl bg-[#fee4e2] px-4 py-3 text-sm text-[#b42318]"
+        >
+          {error}
+        </p>
+      )}
+
+      <button
+        type="submit"
+        className="w-full rounded-xl bg-[#4f46e5] px-4 py-3.5 font-semibold text-white shadow-md shadow-[#4f46e5]/20 transition hover:bg-[#3730a3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4f46e5]"
+      >
+        Sign in to dashboard →
+      </button>
+    </form>
+
+    {/* Collapsible demo accounts */}
+    <details className="mt-6 rounded-xl border border-[#ddd8f0] bg-[#f5f3ff] p-4">
+      <summary className="cursor-pointer text-sm font-semibold text-[#4f46e5]">
+        View demo accounts
+      </summary>
+
+      <div className="mt-3 space-y-3">
+        {users
+          .filter((user) => user.role === role)
+          .map((user) => (
+            <div
+              key={user.id}
+              className="rounded-lg bg-white p-3 text-sm"
             >
-              ×
-            </button>
-          </div>
-
-          <p className="mt-2 text-sm text-[#625b75]">
-            Enter your account details to continue.
-          </p>
-
-          <form onSubmit={submitLogin} className="mt-6 space-y-4">
-            <label className="block text-sm font-semibold">
-              Email
-              <input
-                type="email"
-                required
-                autoComplete="username"
-                value={email}
-                onChange={(event) => setEmail(event.target.value)}
-                placeholder="Enter your email"
-                className="mt-2 w-full rounded-xl border border-[#ddd8f0] px-4 py-3 font-normal outline-none focus:border-[#4f46e5] focus:ring-2 focus:ring-[#c4b5fd]"
-              />
-            </label>
-
-            <label className="block text-sm font-semibold">
-              Password
-              <input
-                type="password"
-                required
-                autoComplete="current-password"
-                value={password}
-                onChange={(event) => setPassword(event.target.value)}
-                placeholder="Enter your password"
-                className="mt-2 w-full rounded-xl border border-[#ddd8f0] px-4 py-3 font-normal outline-none focus:border-[#4f46e5] focus:ring-2 focus:ring-[#c4b5fd]"
-              />
-            </label>
-
-            {error && (
-              <p role="alert" className="text-sm text-[#b42318]">
-                {error}
+              <p className="font-semibold">{user.name}</p>
+              <p className="mt-1 break-words text-[#625b75]">
+                {user.email}
               </p>
-            )}
-
-            <button
-              type="submit"
-              className="w-full rounded-xl bg-[#4f46e5] px-4 py-3 font-semibold text-white transition hover:bg-[#3730a3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4f46e5]"
-            >
-              Log in
-            </button>
-          </form>
-
-          <div className="mt-6 rounded-xl bg-[#f5f3ff] p-4">
-            <h3 className="text-sm font-bold">Demo accounts</h3>
-
-            {users
-              .filter((user) => user.role === role)
-              .map((user) => (
-                <p
-                  key={user.id}
-                  className="mt-3 break-words text-sm text-[#625b75]"
-                >
-                  <strong>{user.name}</strong>
-                  <br />
-                  {user.email}
-                  <br />
-                  Password: {demoCredentials[user.email]}
-                </p>
-              ))}
-          </div>
-        </div>
-      </dialog>
+              <p className="text-[#625b75]">
+                Password: {demoCredentials[user.email]}
+              </p>
+            </div>
+          ))}
+      </div>
+    </details>
+  </div>
+</dialog>
     </main>
   );
 }
