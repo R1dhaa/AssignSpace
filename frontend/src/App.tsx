@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Navigate, Route, Routes, useNavigate } from "react-router-dom";
-
+import { Link } from "react-router-dom";
+import ProfessorCoursePage from "./round2/ProfessorCoursePage";
 import AuthPage from "./round2/AuthPage";
 import { loadData, saveData } from "./round2/storage";
 import {
@@ -82,7 +83,14 @@ function App() {
       { replace: true }
     );
   }
+  function handleSave(updatedData: typeof data): boolean {
+  if (!saveData(updatedData)) {
+    return false;
+  }
 
+  setData(updatedData);
+  return true;
+}
   function handleRegister(account: Account): boolean {
     const exists = data.accounts.some(
       (item) =>
@@ -238,6 +246,14 @@ function App() {
                           </span>
                         )}
                       </div>
+                      {role === "professor" && (
+                      <Link
+                        className="r2-course-link"
+                        to={`/professor/courses/${course.id}`}
+                      >
+                        Open course →
+                      </Link>
+                    )}
                     </article>
                   );
                 })}
@@ -288,7 +304,20 @@ function App() {
         path="/professor"
         element={renderWorkspace("professor")}
       />
-
+      <Route
+  path="/professor/courses/:courseId"
+  element={
+    currentAccount?.role === "professor" ? (
+      <ProfessorCoursePage
+        data={data}
+        account={currentAccount}
+        onSave={handleSave}
+      />
+    ) : (
+      <Navigate to="/" replace />
+    )
+  }
+/>
       <Route
         path="*"
         element={<Navigate to="/" replace />}
