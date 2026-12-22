@@ -15,7 +15,7 @@ import type {
   Role,
   Session,
 } from "./round2/types";
-
+import StudentCoursePage from "./round2/StudentCoursePage";
 import "./round2/auth.css";
 import "./round2/workspace.css";
 
@@ -233,27 +233,35 @@ function App() {
                       <p>{course.semester}</p>
 
                       <div className="r2-course-meta">
-                        <span>
-                          {assignmentCount}{" "}
-                          {assignmentCount === 1
-                            ? "assignment"
-                            : "assignments"}
-                        </span>
+  <span>
+    {assignmentCount}{" "}
+    {assignmentCount === 1
+      ? "assignment"
+      : "assignments"}
+  </span>
 
-                        {role === "professor" && (
-                          <span>
-                            {course.studentIds.length} students
-                          </span>
-                        )}
-                      </div>
-                      {role === "professor" && (
-                      <Link
-                        className="r2-course-link"
-                        to={`/professor/courses/${course.id}`}
-                      >
-                        Open course →
-                      </Link>
-                    )}
+  {role === "professor" && (
+    <span>{course.studentIds.length} students</span>
+  )}
+</div>
+
+{role === "professor" && (
+  <Link
+    className="r2-course-link"
+    to={`/professor/courses/${course.id}`}
+  >
+    Open course →
+  </Link>
+)}
+
+{role === "student" && (
+  <Link
+    className="r2-course-link"
+    to={`/student/courses/${course.id}`}
+  >
+    Open course →
+  </Link>
+)}
                     </article>
                   );
                 })}
@@ -309,6 +317,20 @@ function App() {
   element={
     currentAccount?.role === "professor" ? (
       <ProfessorCoursePage
+        data={data}
+        account={currentAccount}
+        onSave={handleSave}
+      />
+    ) : (
+      <Navigate to="/" replace />
+    )
+  }
+/>
+      <Route
+  path="/student/courses/:courseId"
+  element={
+    currentAccount?.role === "student" ? (
+      <StudentCoursePage
         data={data}
         account={currentAccount}
         onSave={handleSave}
