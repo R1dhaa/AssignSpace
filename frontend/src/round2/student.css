@@ -1,0 +1,134 @@
+.r2-student-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.r2-student-summary > div {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px;
+  border: 1px solid var(--ws-border);
+  border-radius: 18px;
+  background: var(--ws-panel);
+}
+
+.r2-student-summary span {
+  color: var(--ws-muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.r2-student-summary strong {
+  color: var(--ws-text);
+  font-size: 30px;
+}
+
+.r2-group-panel {
+  padding: 22px;
+  border: 1px solid var(--ws-border);
+  border-radius: 18px;
+  background: var(--ws-panel);
+}
+
+.r2-group-panel h3 {
+  color: var(--ws-text);
+  margin: 10px 0;
+  font-size: 20px;
+}
+
+.r2-group-panel p,
+.r2-group-panel li {
+  color: var(--ws-muted);
+  line-height: 1.6;
+}
+
+.r2-group-panel ul {
+  padding-left: 20px;
+}
+
+.r2-group-create {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 12px 0 22px;
+}
+
+.r2-group-create input {
+  flex: 1;
+  min-width: 140px;
+  padding: 12px;
+  border: 1px solid var(--ws-border);
+  border-radius: 10px;
+  color: var(--ws-text);
+  background: var(--ws-bg);
+}
+
+.r2-status-done,
+.r2-status-pending {
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.r2-status-done {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.r2-status-pending {
+  color: #92400e;
+  background: #fef3c7;
+}
+
+.r2-ack-button {
+  display: block;
+  margin-top: 20px;
+}
+
+.r2-ack-message,
+.r2-student-notice,
+.r2-confirm-box {
+  margin-top: 18px;
+  padding: 14px;
+  border-radius: 12px;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.r2-ack-message {
+  background: var(--ws-soft);
+  color: var(--ws-accent) !important;
+}
+
+.r2-student-notice,
+.r2-confirm-box {
+  background: var(--ws-bg);
+  border: 1px solid var(--ws-border);
+  color: var(--ws-text);
+}
+
+.r2-confirm-box p,
+.r2-student-notice p {
+  margin: 0 0 12px;
+}
+
+.r2-group-create input:focus-visible,
+.r2-ack-button:focus-visible {
+  outline: 2px solid var(--ws-accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .r2-student-summary {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .r2-student-summary > div {
+    padding: 16px;
+  }
+}

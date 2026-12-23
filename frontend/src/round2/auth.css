@@ -1,0 +1,273 @@
+.r2-auth {
+  --auth-bg: #faf8ff;
+  --auth-panel: #fff;
+  --auth-text: #242039;
+  --auth-muted: #68637a;
+  --auth-border: #ded9ee;
+  --auth-accent: #6947ed;
+  --auth-soft: #eee9ff;
+  --auth-input: #fff;
+  --pattern-color: #7963a6;
+  --glow-color: #a778ff;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 70px 16px 32px;
+  box-sizing: border-box;
+  color: var(--auth-text);
+  background: radial-gradient(ellipse at center, #f4efff, var(--auth-bg) 75%);
+}
+
+[data-theme="dark"] .r2-auth, .dark .r2-auth {
+  --auth-bg: #19162c;
+  --auth-panel: #25213c;
+  --auth-text: #f4f0ff;
+  --auth-muted: #beb6d3;
+  --auth-border: #49415f;
+  --auth-accent: #aa96ff;
+  --auth-soft: #373052;
+  --auth-input: #1e1a32;
+  --pattern-color: #8975b0;
+  --glow-color: #b27aff;
+  background: radial-gradient(ellipse at center, #241b35, #181124 65%, #151021);
+}
+
+.r2-auth::before, .r2-auth::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  -webkit-mask: url("/school-pattern.svg") 0 0 / 300px 260px repeat;
+  mask: url("/school-pattern.svg") 0 0 / 300px 260px repeat;
+  transform: none;
+  filter: none;
+}
+
+.r2-auth::before, [data-theme="dark"] .r2-auth::before {
+  background: var(--pattern-color);
+  opacity: 0.32;
+}
+
+.r2-auth::after {
+  background: radial-gradient(circle 170px at var(--mouse-x, -500px) var(--mouse-y, -500px),
+    var(--glow-color), rgba(153, 97, 255, 0.85) 28%, rgba(128, 76, 240, 0.35) 62%, transparent);
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.r2-auth:hover::after { opacity: 1; }
+.r2-auth *, .r2-auth *::before, .r2-auth *::after { box-sizing: border-box; }
+
+.r2-auth-panel {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 460px);
+  padding: 32px;
+  border: 1px solid var(--auth-border);
+  border-radius: 26px;
+  background: var(--auth-panel);
+  box-shadow: 0 20px 60px rgba(43, 28, 100, 0.15);
+  animation: r2-auth-enter 300ms ease both;
+}
+
+.r2-auth-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 25px;
+  font-weight: 750;
+  letter-spacing: -1px;
+}
+
+.r2-auth-mark {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  color: white;
+  background: linear-gradient(135deg, #5144ed, #8959f5);
+  box-shadow: 0 5px 16px rgba(105, 71, 237, 0.3);
+}
+
+.r2-auth-heading { margin: 27px 0 22px; }
+.r2-auth-heading h1 {
+  margin: 0 0 7px;
+  font-size: 30px;
+  line-height: 1.2;
+  letter-spacing: -1px;
+  color: var(--auth-text);
+}
+
+.r2-auth-heading p, .r2-auth-switch {
+  margin: 0;
+  color: var(--auth-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.r2-auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 23px;
+  border-radius: 12px;
+  background: var(--auth-soft);
+}
+
+.r2-auth button { font: inherit; cursor: pointer; }
+.r2-auth-tabs button {
+  border: 0;
+  border-radius: 9px;
+  padding: 9px;
+  background: transparent;
+  color: var(--auth-muted);
+  font-weight: 600;
+}
+
+.r2-auth-tabs button.active {
+  background: var(--auth-panel);
+  color: var(--auth-accent);
+  box-shadow: 0 2px 7px rgba(40, 25, 90, 0.09);
+}
+
+.r2-auth-form { display: flex; flex-direction: column; gap: 17px; }
+.r2-role-fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.r2-role-fieldset legend, .r2-auth-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--auth-text);
+}
+.r2-role-fieldset legend { margin-bottom: 9px; }
+.r2-role-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.r2-role-options button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 8px;
+  border: 1px solid var(--auth-border);
+  border-radius: 13px;
+  color: var(--auth-muted);
+  background: var(--auth-input);
+  font-weight: 600;
+  transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.r2-role-options button.selected {
+  border-color: var(--auth-accent);
+  color: var(--auth-accent);
+  background: var(--auth-soft);
+}
+.r2-role-options button:hover { border-color: var(--auth-accent); transform: translateY(-2px); }
+.r2-auth-label { display: flex; flex-direction: column; gap: 7px; }
+.r2-auth input {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--auth-border);
+  border-radius: 11px;
+  font: inherit;
+  font-weight: 400;
+  font-size: 15px;
+  color: var(--auth-text);
+  background: var(--auth-input);
+}
+.r2-auth input::placeholder { color: var(--auth-muted); opacity: 0.8; }
+.r2-auth input:focus, .r2-auth button:focus-visible {
+  outline: 2px solid var(--auth-accent);
+  outline-offset: 2px;
+}
+.r2-password-wrap { position: relative; display: flex; }
+.r2-password-wrap input { padding-right: 65px; }
+.r2-password-wrap button {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  color: var(--auth-accent);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.r2-auth-error {
+  padding: 11px 13px;
+  border: 1px solid #e5a1aa;
+  border-radius: 10px;
+  color: #9f2036;
+  background: #fff0f2;
+  font-size: 14px;
+}
+
+.r2-auth button.r2-auth-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 18px;
+  border: 0;
+  border-radius: 12px;
+  color: white;
+  background: linear-gradient(135deg, #5940dd, #8051ec);
+  font-weight: 700;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+.r2-auth-submit:hover { transform: translateY(-2px); box-shadow: 0 7px 20px rgba(105, 71, 237, 0.3); }
+.r2-auth-submit:active { transform: scale(0.98); }
+.r2-auth-switch { text-align: center; margin-top: 21px; }
+.r2-auth-switch button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--auth-accent);
+  font-weight: 700;
+}
+
+@keyframes r2-auth-enter {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 480px) {
+  .r2-auth { padding: 70px 12px 20px; }
+  .r2-auth-panel { padding: 23px 18px; border-radius: 20px; }
+  .r2-auth-heading h1 { font-size: 26px; }
+}
+
+@media (prefers-reduced-motion: reduce), (pointer: coarse) {
+  .r2-auth::after { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .r2-auth *, .r2-auth *::before, .r2-auth *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Slow, seamless movement of the school pattern and its hover highlight. */
+@keyframes r2-school-pattern-drift {
+  from {
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+  }
+  to {
+    -webkit-mask-position: 300px 260px;
+    mask-position: 300px 260px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .r2-auth::before,
+  .r2-auth::after {
+    animation: r2-school-pattern-drift 36s linear infinite;
+  }
+}
