@@ -2,61 +2,104 @@
 
 **Assignments, simplified.**
 
-AssignSpace is a responsive assignment management dashboard for students and professors. Built with React, TypeScript, Tailwind CSS, and Vite.
+AssignSpace is a responsive assignment management platform for students and professors. Built with React, TypeScript, Vite, and Tailwind CSS, it provides role-based dashboards, course management, and individual and group assignment acknowledgements.
 
-## Live Project
+## Project Links
 
 - [GitHub Repository](https://github.com/R1dhaa/AssignSpace)
 
-## Features
+## Screenshots
+<img width="1901" height="856" alt="image" src="https://github.com/user-attachments/assets/c299409c-d44b-4c9b-a52b-ea3c1d2bef79" />
+Login Page
+<img width="1907" height="857" alt="image" src="https://github.com/user-attachments/assets/bb4f99c6-11a2-4b04-915e-81cf5fceda38" />
+Professor Dashboard
+<img width="1917" height="842" alt="image" src="https://github.com/user-attachments/assets/60287abc-73fc-46a4-a637-97ab9bf8a87e" />
+Student Dashboard
 
-### Home Page
-- Animated educational doodle background
-- Interactive spotlight effect on mouse hover
-- Student and Professor role selection
-- Login dialogs with opening and closing animations
-- Dark and light mode
-- Animated login loading screen
+### Login and Registration
 
-### Student Dashboard
-- View assigned work and due dates
-- Open external Google Drive submission links
-- Confirm submissions through a two-step dialog
-- Track total, pending, and submitted assignments
-- View submission progress
-- Search, filter, and sort assignments
-- Highlight overdue assignments
-- Undo a recent submission
-- Responsive assignment cards with hover animations
+![AssignSpace Login](docs/screenshots/login.png)
 
 ### Professor Dashboard
-- Create, edit, and delete assignments
-- Add descriptions, due dates, and Drive links
-- Assign work to all students or selected students
-- View individual student submission statuses
-- Track class completion using progress bars
-- View assignments created by the logged-in professor
 
-### General
-- Seven seeded demo accounts
-- Role-based dashboard navigation
-- Persistent assignment data using localStorage
-- Responsive desktop and mobile layouts
-- Keyboard focus styles
-- Reduced motion support for background animations
-- Client-side routing with React Router
+![Professor Dashboard](docs/screenshots/professor.png)
+
+### Student Dashboard
+
+![Student Dashboard](docs/screenshots/student.png)
+
+### Group Management
+
+![Group Management](docs/screenshots/groups.png)
+
+## Features
+
+### Authentication
+
+- Student and Professor role selection
+- Login and registration
+- Email and password validation
+- Password visibility toggle
+- Simulated JWT-style sessions
+- Session expiration
+- Protected routes
+- Logout
+
+### Professor Dashboard
+
+- View assigned courses
+- Open individual course pages
+- Create assignments
+- Edit existing assignments
+- Add assignment titles and descriptions
+- Set deadline dates and times
+- Attach OneDrive links
+- Choose individual or group assignments
+- Track acknowledgement progress
+- View individual student and group acknowledgement details
+
+### Student Dashboard
+
+- View enrolled courses
+- View assignment descriptions and deadlines
+- Open OneDrive assignment links
+- Confirm individual acknowledgements
+- View acknowledgement timestamps
+- Track course progress
+- Identify pending and overdue assignments
+
+### Group Management
+
+- Create course groups
+- Join existing groups
+- View group leaders and members
+- Allow group leaders to acknowledge assignments
+- Display acknowledgement details to group members
+- Prompt students without groups to create or join one
+
+### User Interface
+
+- Responsive layouts
+- Light and dark modes
+- Animated SVG school background
+- Interactive purple cursor illumination
+- Hover effects and transitions
+- Accessible keyboard focus styles
+- Reduced-motion support
+- Toast notifications
 
 ## Tech Stack
 
 | Technology | Purpose |
 |---|---|
-| React | User interface and components |
+| React | User interface |
 | TypeScript | Type safety |
-| Tailwind CSS | Styling and responsive layouts |
-| Vite | Development server and production builds |
-| React Router | Page navigation |
-| localStorage | Browser data persistence |
-| Vercel | Hosting and deployment |
+| Vite | Development and production builds |
+| Tailwind CSS | Styling |
+| CSS | Custom designs and animations |
+| React Router | Client-side navigation |
+| localStorage | Demo data and session persistence |
+| Vercel | Deployment |
 
 ## Getting Started
 
@@ -66,37 +109,35 @@ AssignSpace is a responsive assignment management dashboard for students and pro
 - npm
 - Git
 
-### Installation
-
-Clone the repository.
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/R1dhaa/AssignSpace.git
 ```
 
-Open the project folder.
+### 2. Open the Frontend Folder
 
 ```bash
-cd AssignSpace
+cd AssignSpace/frontend
 ```
 
-Install dependencies.
+### 3. Install Dependencies
 
 ```bash
 npm install
 ```
 
-Start the development server.
+### 4. Start the Development Server
 
 ```bash
 npm run dev
 ```
 
-Open the local URL displayed in the terminal.
+Open the localhost URL displayed in your terminal.
 
 ## Production Build
 
-Create a production build.
+Generate a production build.
 
 ```bash
 npm run build
@@ -108,139 +149,225 @@ Preview the production build locally.
 npm run preview
 ```
 
-The production files are generated in the `dist` folder.
+The production output is generated inside `frontend/dist`.
 
 ## Demo Accounts
 
-Select Student or Professor on the home page, then enter the corresponding credentials.
+Select the matching role on the login screen.
 
-### Professors
-
-| Name | Email | Password |
-|---|---|---|
-| Amelia Carter | amelia@example.com | amelia123 |
-| James Wilson | james@example.com | james123 |
-
-### Students
+### Professor Accounts
 
 | Name | Email | Password |
 |---|---|---|
-| Maya Patel | maya@example.com | maya123 |
-| Noah Kim | noah@example.com | noah123 |
-| Ava Johnson | ava@example.com | ava123 |
-| Ethan Brown | ethan@example.com | ethan123 |
-| Sofia Garcia | sofia@example.com | sofia123 |
+| Amelia | amelia@example.com | amelia123 |
+| James | james@example.com | james123 |
 
-These accounts are provided for demonstration purposes. Login validation runs in the browser.
+### Student Accounts
+
+| Name | Email | Password |
+|---|---|---|
+| Maya | maya@example.com | maya123 |
+| Noah | noah@example.com | noah123 |
+| Ava | ava@example.com | ava123 |
+| Ethan | ethan@example.com | ethan123 |
+| Sofia | sofia@example.com | sofia123 |
+
+### Recommended Demo Accounts
+
+- **Amelia** — Professor with access to Web Development and UI/UX Design.
+- **Maya** — Student and leader of Team Nova.
+- **Noah** — Student and member of Team Nova.
+- **Ava** — Student who can create or join a group in Web Development.
+
+Newly registered accounts start without enrolled courses.
+
+## Demo Walkthrough
+
+### Professor Workflow
+
+1. Log in as Amelia.
+2. Open Web Development.
+3. Create a new assignment.
+4. Enter a title, description, deadline, and OneDrive link.
+5. Choose the submission type.
+6. Save the assignment.
+7. Edit the assignment.
+8. View submission progress and acknowledgement details.
+
+### Individual Student Workflow
+
+1. Log out.
+2. Log in as Maya.
+3. Open Web Development.
+4. Find the assignment created by Amelia.
+5. Click Acknowledge assignment.
+6. Confirm the acknowledgement.
+7. Check the updated status and timestamp.
+
+### Group Workflow
+
+1. Log in as Maya.
+2. Open the group assignment in Web Development.
+3. Acknowledge it as the leader of Team Nova.
+4. Log in as Noah.
+5. View the acknowledgement recorded by Maya.
+6. Log in as Ava.
+7. Create or join a course group.
+
+### Verify Progress
+
+1. Log back in as Amelia.
+2. Open Web Development.
+3. Expand the assignment submission details.
+4. Review individual and group acknowledgement progress.
+5. Refresh the page to verify persistence.
+
+Use the same browser and website URL throughout the demo.
+
+## Application Routes
+
+| Route | Description |
+|---|---|
+| `/` | Login and registration |
+| `/student` | Student course dashboard |
+| `/student/courses/:courseId` | Student assignments and groups |
+| `/professor` | Professor course dashboard |
+| `/professor/courses/:courseId` | Professor assignment management |
+
+Protected routes check the current demo session and account role.
 
 ## Project Structure
 
 ```text
 AssignSpace/
-├── public/
-│   └── school-pattern.svg
-├── src/
-│   ├── AdminDashboard.tsx
-│   ├── StudentDashboard.tsx
-│   ├── LoginPage.tsx
-│   ├── LoggingInPage.tsx
-│   ├── ThemeToggle.tsx
-│   ├── App.tsx
-│   ├── main.tsx
-│   ├── index.css
-│   ├── seedData.ts
-│   └── types.ts
-├── index.html
-├── package.json
-├── vite.config.ts
-└── vercel.json
+├── README.md
+├── docs/
+│   └── screenshots/
+│       ├── login.png
+│       ├── professor.png
+│       ├── student.png
+│       └── groups.png
+└── frontend/
+    ├── public/
+    │   └── school-pattern.svg
+    ├── src/
+    │   ├── App.tsx
+    │   ├── main.tsx
+    │   ├── index.css
+    │   ├── seedData.ts
+    │   └── round2/
+    │       ├── AuthPage.tsx
+    │       ├── ProfessorCoursePage.tsx
+    │       ├── StudentCoursePage.tsx
+    │       ├── session.ts
+    │       ├── storage.ts
+    │       ├── types.ts
+    │       ├── auth.css
+    │       ├── workspace.css
+    │       ├── professor.css
+    │       └── student.css
+    ├── index.html
+    ├── package.json
+    ├── package-lock.json
+    ├── vite.config.ts
+    └── vercel.json
 ```
-
-## Component Architecture
-
-| Component | Responsibility |
-|---|---|
-| `App.tsx` | Routing, session state, assignment updates, and submission confirmation |
-| `LoginPage.tsx` | Role selection and login dialogs |
-| `LoggingInPage.tsx` | Login loading animation |
-| `StudentDashboard.tsx` | Student assignments, progress, search, filtering, and sorting |
-| `AdminDashboard.tsx` | Professor assignment management and class progress |
-| `ThemeToggle.tsx` | Dark and light mode selection |
-| `seedData.ts` | Demo accounts, credentials, and initial assignments |
-| `types.ts` | Shared TypeScript definitions |
-| `index.css` | Global styles, themes, and animations |
-
-## Application Routes
-
-| Route | Page |
-|---|---|
-| `/` | Home page and role selection |
-| `/logging-in` | Login loading screen |
-| `/student` | Student dashboard |
-| `/professor` | Professor dashboard |
-
-Dashboard access depends on the selected demo account's role.
 
 ## Data Persistence
 
-AssignSpace stores assignment data in the browser's localStorage.
+AssignSpace uses browser localStorage to preserve demo data across page refreshes.
 
 | Storage Key | Purpose |
 |---|---|
-| `assignspace.assignments.v1` | Assignments and submission statuses |
-| `assignspace.userId` | Current demo user session |
-| `assignspace.theme` | Selected color theme |
+| `assignspace.round2.data` | Accounts, courses, groups, assignments, and acknowledgements |
+| `assignspace.round2.session` | Simulated login session |
+| `assignspace.theme` | Light or dark theme preference |
 
-Assignment changes survive page refreshes while browser storage remains available.
+Data is specific to each browser and website origin.
 
-Data is stored separately for each browser and website origin. Changes made on one device do not automatically appear on another device.
+Changes made in one browser or on another device do not automatically synchronize.
+
+Clearing the website's local storage resets the demo data.
+
+## Authentication and Security
+
+This project is a frontend demonstration.
+
+- Demo credentials are included in the frontend.
+- Sessions use a simulated JWT-style token.
+- Role checks run in the browser.
+- Tokens are not cryptographically signed.
+- Assignment acknowledgements are stored locally.
+- OneDrive links open externally.
+
+A production deployment handling real users would require server-side authentication, authorization, secure password storage, and a shared database.
 
 ## Design Decisions
 
-### Mock Login
+### Role-Based Navigation
 
-The project uses seeded accounts and browser-based login validation to demonstrate student and professor workflows.
+Students and professors have separate workspaces with course-specific routes.
 
-The credentials are included in the frontend for demonstration. A production application would require server-side authentication and authorization.
+### Component-Based Architecture
 
-### Component-Based Structure
-
-Student and professor dashboards are separate components to keep the interface easier to maintain.
+Authentication, course pages, session management, and storage are organized into reusable modules.
 
 ### Visual Design
 
-The interface uses a lavender and indigo palette, responsive cards, animated backgrounds, and subtle transitions.
+The interface uses a purple color palette, responsive cards, animated school doodles, and light and dark themes.
 
 ### Local Storage
 
-Local storage keeps the project functional without a backend and preserves assignment changes across refreshes.
+Local storage provides persistent demo workflows without requiring a backend.
 
 ## Deployment on Vercel
 
-1. Push the project to GitHub.
-2. Open [Vercel](https://vercel.com).
-3. Create a new project and import the GitHub repository.
-4. Select the Vite preset.
-5. Use `npm run build` as the build command.
-6. Set the output directory to `dist`.
-7. Click **Deploy**.
+### 1. Push the Project to GitHub
 
-The `vercel.json` configuration supports refreshing React Router routes.
+```bash
+git add .
+git commit -m "Update AssignSpace"
+git push
+```
 
-Future commits pushed to the connected production branch can trigger automatic deployments.
+### 2. Import the Repository
 
-## Demo Walkthrough
+Open [Vercel](https://vercel.com/dashboard) and import the GitHub repository.
 
-1. Open the home page.
-2. Select Student and log in with a demo account.
-3. Search or filter assignments.
-4. Mark an assignment as submitted.
-5. Review the updated progress and try Undo.
-6. Log out and select Professor.
-7. Create or edit an assignment.
-8. Review student submission statuses and class progress.
-9. Switch between dark and light mode.
+### 3. Configure Build Settings
+
+| Setting | Value |
+|---|---|
+| Root Directory | `frontend` |
+| Framework Preset | Vite |
+| Install Command | `npm install --include=dev` |
+| Build Command | `npm run build` |
+| Output Directory | `dist` |
+
+### 4. Deploy
+
+Click Deploy and wait for the build to finish.
+
+The `frontend/vercel.json` configuration supports refreshing React Router routes.
+
+Push changes to the configured production branch to update the live deployment.
+
+## Demo Video
+
+The Round 2 demo covers
+
+1. Login and role selection
+2. Professor course management
+3. Assignment creation and editing
+4. Individual student acknowledgements
+5. Group creation and acknowledgement
+6. Professor progress tracking
+7. Data persistence and theme switching
 
 ## Author
 
-Fatma Ridha
+**Fatma Ridha**
+
+---
+
+Built with React, TypeScript, and Vite.
