@@ -16,22 +16,6 @@ Professor Dashboard
 <img width="1917" height="842" alt="image" src="https://github.com/user-attachments/assets/60287abc-73fc-46a4-a637-97ab9bf8a87e" />
 Student Dashboard
 
-### Login and Registration
-
-![AssignSpace Login](docs/screenshots/login.png)
-
-### Professor Dashboard
-
-![Professor Dashboard](docs/screenshots/professor.png)
-
-### Student Dashboard
-
-![Student Dashboard](docs/screenshots/student.png)
-
-### Group Management
-
-![Group Management](docs/screenshots/groups.png)
-
 ## Features
 
 ### Authentication
